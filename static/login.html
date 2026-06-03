@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – Preisvergleich</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f1117; --surface: #1a1d27; --border: #2e3450;
+      --accent: #6366f1; --accent2: #818cf8; --text: #e2e8f0;
+      --muted: #64748b; --red: #ef4444; --radius: 14px;
+    }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 2.25rem 2rem;
+      width: 100%; max-width: 360px;
+    }
+    h1 {
+      font-size: 1.4rem; font-weight: 700; text-align: center;
+      margin-bottom: 0.4rem;
+      background: linear-gradient(135deg, var(--accent2), #a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .sub { text-align: center; font-size: 0.82rem; color: var(--muted); margin-bottom: 1.75rem; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem; }
+    input {
+      width: 100%; background: #21263a; border: 1px solid var(--border);
+      border-radius: 9px; padding: 0.7rem 1rem; color: var(--text);
+      font-size: 0.95rem; outline: none; transition: border-color 0.2s;
+      margin-bottom: 1.1rem;
+    }
+    input:focus { border-color: var(--accent); }
+    button {
+      width: 100%; background: linear-gradient(135deg, var(--accent), #7c3aed);
+      border: none; border-radius: 10px; color: #fff; font-size: 1rem;
+      font-weight: 600; padding: 0.8rem; cursor: pointer; transition: opacity 0.2s;
+    }
+    button:hover { opacity: 0.88; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .error {
+      display: none; background: rgba(239,68,68,0.1);
+      border: 1px solid rgba(239,68,68,0.3); border-radius: 9px;
+      padding: 0.65rem 1rem; color: var(--red); font-size: 0.85rem;
+      margin-bottom: 1rem; text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>🛒 Preisvergleich</h1>
+  <p class="sub">Bitte melde dich an</p>
+  <div class="error" id="errBox">Falsches Passwort</div>
+  <form onsubmit="doLogin(event)">
+    <label for="pw">Passwort</label>
+    <input type="password" id="pw" placeholder="••••••••••" autofocus autocomplete="current-password" />
+    <button type="submit" id="btn">Anmelden</button>
+  </form>
+</div>
+<script>
+  async function doLogin(e) {
+    e.preventDefault();
+    const pw  = document.getElementById("pw").value;
+    const btn = document.getElementById("btn");
+    const err = document.getElementById("errBox");
+    err.style.display = "none";
+    btn.disabled = true;
+    btn.textContent = "…";
+    try {
+      const res = await fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: pw }),
+      });
+      if (res.ok) {
+        window.location.href = "/";
+      } else {
+        err.style.display = "block";
+        document.getElementById("pw").value = "";
+        document.getElementById("pw").focus();
+      }
+    } catch {
+      err.style.display = "block";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Anmelden";
+    }
+  }
+</script>
+</body>
+</html>

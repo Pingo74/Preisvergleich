@@ -1,0 +1,972 @@
+{
+  "objects": [
+    {
+      "id": "fcb309b2-d37e-446e-8ee8-27440c122dd4",
+      "name": "Sony Alpha 7M4",
+      "category": "Kamera",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-alpha-a7-mark-iv-body-4-jahre-swiss-garantie-a134630",
+        "https://www.pmphotomedia.ch/product/sony-ilce-7m4-body-alpha-7-iv-19668/",
+        "https://sc-schweiz.ch/product/sony-ilce-7-m-4-b-gehaeuse-12255/",
+        "https://www.digitec.ch/de/s1/product/sony-alpha-7-iv-33-mpx-vollformat-kamera-17071964"
+      ],
+      "cheapestPrice": 1678.0,
+      "cheapestPriceDisplay": "CHF 1'678.00",
+      "cheapestShop": "pmphotomedia.ch",
+      "lastScrape": "2026-04-10T07:18:48.287100+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 1678.0,
+          "priceDisplay": "CHF 1'678.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 1678.0,
+          "priceDisplay": "CHF 1'678.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 1678.0,
+          "priceDisplay": "CHF 1'678.00"
+        }
+      ]
+    },
+    {
+      "id": "0bba1741-26bc-4321-9163-5b0c935f7410",
+      "name": "Sony SEL 2470GM II",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-e-mount-fe-24-70mm-f2-8-gm-ii-4-jahre-swiss-garantie-a139141",
+        "https://www.pmphotomedia.ch/product/sony-sel-2470-gm2-f2-8-20397/",
+        "https://sc-schweiz.ch/product/sony-sel-24-70-gm2-f2-8-zoom-objektiv-vollformat-12533/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-24-70-mm-f28-gm-ii-sony-e-vollformat-objektiv-20669225"
+      ],
+      "cheapestPrice": 2178.0,
+      "cheapestPriceDisplay": "CHF 2'178.00",
+      "cheapestShop": "foto-zumstein.ch",
+      "lastScrape": "2026-04-10T07:18:52.022346+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 2178.0,
+          "priceDisplay": "CHF 2'178.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 2178.0,
+          "priceDisplay": "CHF 2'178.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 2178.0,
+          "priceDisplay": "CHF 2'178.00"
+        }
+      ]
+    },
+    {
+      "id": "d7bedc85-1286-4048-ad03-33bc7366f605",
+      "name": "Sony Alpha 7M5",
+      "category": "Kamera",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-alpha-a7-v-body-a179857",
+        "https://www.pmphotomedia.ch/product/sony-ilce-7m5-body-alpha-7-v-24128/",
+        "https://www.digitec.ch/de/s1/product/sony-alpha-7-v-33-mpx-vollformat-kamera-65367350",
+        "https://sc-schweiz.ch/product/sony-ilce-7-m-5-b-gehaeuse-14540/"
+      ],
+      "cheapestPrice": 2598.0,
+      "cheapestPriceDisplay": "CHF 2'598.00",
+      "cheapestShop": "pmphotomedia.ch",
+      "lastScrape": "2026-04-10T07:18:56.011996+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 2598.0,
+          "priceDisplay": "CHF 2'598.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 2598.0,
+          "priceDisplay": "CHF 2'598.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 2598.0,
+          "priceDisplay": "CHF 2'598.00"
+        }
+      ]
+    },
+    {
+      "id": "7c339f17-9b6b-48a5-8ab9-929af924c7d2",
+      "name": "Sony Alpha 7RM5",
+      "category": "Kamera",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-alpha-a7r-mark-v-4-jahre-ch-garantie-a142553",
+        "https://www.pmphotomedia.ch/product/sony-ilce-7rm5-body-alpha-7r-v-21018/",
+        "https://www.digitec.ch/de/s1/product/sony-alpha-7rv-61-mpx-vollformat-kamera-22823231",
+        "https://sc-schweiz.ch/product/sony-ilce-7-r-m-5-b-gehaeuse-12837/"
+      ],
+      "cheapestPrice": 3279.0,
+      "cheapestPriceDisplay": "CHF 3'279.00",
+      "cheapestShop": "digitec.ch",
+      "lastScrape": "2026-04-10T07:18:59.902723+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 3279.0,
+          "priceDisplay": "CHF 3'279.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 3279.0,
+          "priceDisplay": "CHF 3'279.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 3279.0,
+          "priceDisplay": "CHF 3'279.00"
+        }
+      ]
+    },
+    {
+      "id": "7bebcaca-247f-4c3b-8d25-503b81633be8",
+      "name": "Sony SEL 70200GM II",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-fe-70-200mm-f2-8-gm-oss-ii-4-jahre-swiss-garantie-a134462",
+        "https://www.pmphotomedia.ch/product/sony-sel-70200-gm2-f2-8-19711/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-70-200mm-f28-gm-oss-ii-sony-e-vollformat-objektiv-16775397",
+        "https://sc-schweiz.ch/product/sony-sel-70-200-gm2-f28-zoom-objektiv-12231/"
+      ],
+      "cheapestPrice": 2800.0,
+      "cheapestPriceDisplay": "CHF 2'800.00",
+      "cheapestShop": "digitec.ch",
+      "lastScrape": "2026-04-10T07:19:04.416078+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 2800.0,
+          "priceDisplay": "CHF 2'800.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 2800.0,
+          "priceDisplay": "CHF 2'800.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 2800.0,
+          "priceDisplay": "CHF 2'800.00"
+        }
+      ]
+    },
+    {
+      "id": "22ad9b7a-d9fd-4246-9856-83e350ba15fb",
+      "name": "Sony SEL 1635GM II",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-e-mount-fe-16-35mm-f2-8-gm-ii-4-jahre-swiss-garantie-a149872",
+        "https://www.pmphotomedia.ch/product/sony-sel-1635-gm2-f2-8-22302/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-16-35mm-f28-gm-ii-sony-e-vollformat-objektiv-37757881",
+        "https://sc-schweiz.ch/product/sony-sel-16-35-f28-gm2-vollformat-13281/"
+      ],
+      "cheapestPrice": 2049.0,
+      "cheapestPriceDisplay": "CHF 2'049.00",
+      "cheapestShop": "digitec.ch",
+      "lastScrape": "2026-04-10T07:19:08.392414+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 2049.0,
+          "priceDisplay": "CHF 2'049.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 2049.0,
+          "priceDisplay": "CHF 2'049.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 2049.0,
+          "priceDisplay": "CHF 2'049.00"
+        }
+      ]
+    },
+    {
+      "id": "bf5cca86-3be7-407f-a0a8-1aebd325e2f6",
+      "name": "Sony Alpha 1M2",
+      "category": "Kamera",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-alpha-1-ii-a167344",
+        "https://www.pmphotomedia.ch/product/sony-ilce-1m2-body-alpha-a1m2-24362/",
+        "https://www.digitec.ch/de/s1/product/sony-alpha-1-ii-5010-mpx-vollformat-kamera-52972373",
+        "https://sc-schweiz.ch/product/sony-ilce-1-m-2-b-gehaeuse-13905/"
+      ],
+      "cheapestPrice": 6498.0,
+      "cheapestPriceDisplay": "CHF 6'498.00",
+      "cheapestShop": "foto-zumstein.ch",
+      "lastScrape": "2026-04-10T07:19:13.293183+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 6498.0,
+          "priceDisplay": "CHF 6'498.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 6498.0,
+          "priceDisplay": "CHF 6'498.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 6498.0,
+          "priceDisplay": "CHF 6'498.00"
+        }
+      ]
+    },
+    {
+      "id": "387f698f-414e-44ff-b692-167d1694c2cf",
+      "name": "Sony SEL 100 GM",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-fe-100mm-f28-macro-gm-oss-a184141",
+        "https://www.pmphotomedia.ch/product/sony-sel-100m28gm-macro-25907/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-100mm-f28-makro-gm-sony-e-vollformat-objektiv-62486907",
+        "https://sc-schweiz.ch/product/sony-sel-100-m28-gm-makro-14374/"
+      ],
+      "cheapestPrice": 1348.0,
+      "cheapestPriceDisplay": "CHF 1'348.00",
+      "cheapestShop": "foto-zumstein.ch",
+      "lastScrape": "2026-04-10T07:19:17.546933+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 1348.0,
+          "priceDisplay": "CHF 1'348.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 1348.0,
+          "priceDisplay": "CHF 1'348.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 1348.0,
+          "priceDisplay": "CHF 1'348.00"
+        }
+      ]
+    },
+    {
+      "id": "a3d49804-e9c1-4754-a9ea-8d349a730efb",
+      "name": "Sony Alpha 6700",
+      "category": "Kamera",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-alpha-6700-body-a148417",
+        "https://www.pmphotomedia.ch/product/sony-ilce-6700-body-alpha-6700-21954/",
+        "https://www.digitec.ch/de/s1/product/sony-alpha-6700-26-mpx-aps-c-dx-kamera-36957846",
+        "https://sc-schweiz.ch/product/sony-ilce-6700b-gehaeuse-13219/"
+      ],
+      "cheapestPrice": 1079.0,
+      "cheapestPriceDisplay": "CHF 1'079.00",
+      "cheapestShop": "digitec.ch",
+      "lastScrape": "2026-04-10T07:19:21.752667+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 1079.0,
+          "priceDisplay": "CHF 1'079.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 1079.0,
+          "priceDisplay": "CHF 1'079.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 1079.0,
+          "priceDisplay": "CHF 1'079.00"
+        }
+      ]
+    },
+    {
+      "id": "3e6fc2aa-e482-497e-90a2-f33ea8aa4797",
+      "name": "Sony SEL 2450G",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-fe-24-50mm-f2-8-g-a154931",
+        "https://www.pmphotomedia.ch/product/sony-sel-2450-g-f2-8-22963/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-24-50mm-f28-g-sony-e-vollformat-objektiv-42992380",
+        "https://sc-schweiz.ch/product/sony-sel-24-50-f28-g-zoom-objektiv-vollformat-13633/"
+      ],
+      "cheapestPrice": 869.0,
+      "cheapestPriceDisplay": "CHF 869.00",
+      "cheapestShop": "digitec.ch",
+      "lastScrape": "2026-04-10T07:19:25.839400+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 869.0,
+          "priceDisplay": "CHF 869.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 869.0,
+          "priceDisplay": "CHF 869.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 869.0,
+          "priceDisplay": "CHF 869.00"
+        }
+      ]
+    },
+    {
+      "id": "9c5fc9bd-5468-499b-90a6-8c87ba01881b",
+      "name": "Sony SEL 200-600G",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-e-mount-fe-200-600mm-f5-6-6-3-g-oss-4-jahre-swiss-garantie-a070857",
+        "https://www.pmphotomedia.ch/product/sony-sel-200600-g-f5-6-6-3-16949/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-200-600mm-f56-63-g-oss-sony-e-vollformat-objektiv-11226951",
+        "https://sc-schweiz.ch/product/sony-sel-200-600-f5-6-6-3-g-syz-zoom-objektiv-10887/"
+      ],
+      "cheapestPrice": 1449.0,
+      "cheapestPriceDisplay": "CHF 1'449.00",
+      "cheapestShop": "digitec.ch",
+      "lastScrape": "2026-04-10T07:19:29.610179+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 1449.0,
+          "priceDisplay": "CHF 1'449.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 1449.0,
+          "priceDisplay": "CHF 1'449.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 1449.0,
+          "priceDisplay": "CHF 1'449.00"
+        }
+      ]
+    },
+    {
+      "id": "643d04fe-878a-47eb-b28f-521c513c0a6c",
+      "name": "Sony SEL 400-800G",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-fe-400-800mm-f63-8-g-oss-a172001",
+        "https://www.pmphotomedia.ch/product/sony-sel-400800-g-f6-3-8-24862/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-400-800mm-f63-8-g-oss-sony-e-vollformat-objektiv-54872454",
+        "https://sc-schweiz.ch/product/sony-sel-400-800-f6-3-8-g-syx-zoom-objektiv-14073/"
+      ],
+      "cheapestPrice": 2778.0,
+      "cheapestPriceDisplay": "CHF 2'778.00",
+      "cheapestShop": "foto-zumstein.ch",
+      "lastScrape": "2026-04-10T07:19:33.998384+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 1498.0,
+          "priceDisplay": "CHF 1'498.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 1498.0,
+          "priceDisplay": "CHF 1'498.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 2778.0,
+          "priceDisplay": "CHF 2'778.00"
+        }
+      ]
+    },
+    {
+      "id": "8c7bd55e-0a7e-4bd0-8535-6e32d57a6ddb",
+      "name": "Sony SEL 50 F1.4 GM",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-e-mount-fe-50mm-f1-4-gm-4-jahre-swiss-garantie-a144797",
+        "https://www.pmphotomedia.ch/product/sony-sel-50-f1-4-gm-21512/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-50mm-f14-gm-sony-e-vollformat-objektiv-24181267",
+        "https://sc-schweiz.ch/product/sony-sel-50-f14-gm-full-frame-objektiv-13020/"
+      ],
+      "cheapestPrice": 1698.0,
+      "cheapestPriceDisplay": "CHF 1'698.00",
+      "cheapestShop": "foto-zumstein.ch",
+      "lastScrape": "2026-04-10T07:19:37.906615+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 1698.0,
+          "priceDisplay": "CHF 1'698.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 1698.0,
+          "priceDisplay": "CHF 1'698.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 1698.0,
+          "priceDisplay": "CHF 1'698.00"
+        }
+      ]
+    },
+    {
+      "id": "e7429565-3ee9-457f-87a3-ebc0425f6715",
+      "name": "Sony SEL 50-150GM",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-fe-50-150mm-f2-gm-a175940",
+        "https://www.pmphotomedia.ch/product/sony-sel-50150-gm-f2-0-25062/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-50-150mm-f2-gm-sony-e-vollformat-objektiv-57628780",
+        "https://sc-schweiz.ch/product/sony-sel-50150-f2-gm-vollformat-telezoom-objektiv-14130/"
+      ],
+      "cheapestPrice": 3449.0,
+      "cheapestPriceDisplay": "CHF 3'449.00",
+      "cheapestShop": "digitec.ch",
+      "lastScrape": "2026-04-10T07:19:42.091422+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 3449.0,
+          "priceDisplay": "CHF 3'449.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 3449.0,
+          "priceDisplay": "CHF 3'449.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 3449.0,
+          "priceDisplay": "CHF 3'449.00"
+        }
+      ]
+    },
+    {
+      "id": "2ba07112-45db-435c-89a8-71864eef5092",
+      "name": "Sony SEL 16 F 1.8 G",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-fe-16mm-f18-g-a172002",
+        "https://www.pmphotomedia.ch/product/sony-sel-16f18g-24861/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-16mm-f18-g-sony-e-vollformat-objektiv-54872447",
+        "https://sc-schweiz.ch/product/sony-sel-16-f18-g-weitwinkel-objektiv-14117/"
+      ],
+      "cheapestPrice": 729.9,
+      "cheapestPriceDisplay": "CHF 729.90",
+      "cheapestShop": "sc-schweiz.ch",
+      "lastScrape": "2026-04-10T07:19:46.276966+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 730.0,
+          "priceDisplay": "CHF 730.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 730.0,
+          "priceDisplay": "CHF 730.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 729.9,
+          "priceDisplay": "CHF 729.90"
+        }
+      ]
+    },
+    {
+      "id": "a2125d7b-fcc0-4088-963a-10882a98bc54",
+      "name": "Sony SEL 300GM",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-e-mount-fe-300mm-f2-8-gm-oss-a152196",
+        "https://www.pmphotomedia.ch/product/sony-sel-300-f2-8-gm-oss-21373/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-300mm-f28-gm-oss-sony-e-vollformat-objektiv-39881730",
+        "https://sc-schweiz.ch/product/sony-sel-300-f28-gm-vollformat-13495/"
+      ],
+      "cheapestPrice": 5489.0,
+      "cheapestPriceDisplay": "CHF 5'489.00",
+      "cheapestShop": "digitec.ch",
+      "lastScrape": "2026-04-10T07:19:49.952923+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 5489.0,
+          "priceDisplay": "CHF 5'489.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 5489.0,
+          "priceDisplay": "CHF 5'489.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 5489.0,
+          "priceDisplay": "CHF 5'489.00"
+        }
+      ]
+    },
+    {
+      "id": "e2497c53-74d8-412d-b727-e705bb6e23a9",
+      "name": "Sony SEL 100-400GM",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-fe-100-400mm-f4-5-5-6-gm-oss-4-jahre-swiss-garantie-a048015",
+        "https://www.pmphotomedia.ch/product/sony-sel-100400-gm-f4-5-5-6-oss-15030/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-100-400mm-f45-56-gm-oss-sony-e-vollformat-objektiv-6287147",
+        "https://sc-schweiz.ch/product/sony-sel-100-400-gm-zoom-objektiv-9545/"
+      ],
+      "cheapestPrice": 1849.0,
+      "cheapestPriceDisplay": "CHF 1'849.00",
+      "cheapestShop": "digitec.ch",
+      "lastScrape": "2026-04-10T07:19:54.302806+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 1849.0,
+          "priceDisplay": "CHF 1'849.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 1849.0,
+          "priceDisplay": "CHF 1'849.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 1849.0,
+          "priceDisplay": "CHF 1'849.00"
+        }
+      ]
+    },
+    {
+      "id": "72680a9c-5427-4765-adee-ea2ab2f94d75",
+      "name": "Sony SEL 70-200G2",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-fe-70-200mm-f4-macro-g-oss-ii-a148424",
+        "https://www.pmphotomedia.ch/product/sony-sel-70200-g2-f4-macro-oss-21957/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-70-200mm-f4-macro-g-oss-ii-sony-e-aps-c-dx-vollformat-objektiv-37001158",
+        "https://sc-schweiz.ch/product/sony-sel-70-200-g2-f4-zoom-objektiv-13220/"
+      ],
+      "cheapestPrice": 1298.0,
+      "cheapestPriceDisplay": "CHF 1'298.00",
+      "cheapestShop": "foto-zumstein.ch",
+      "lastScrape": "2026-04-10T07:19:58.508781+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 1298.0,
+          "priceDisplay": "CHF 1'298.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 1298.0,
+          "priceDisplay": "CHF 1'298.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 1298.0,
+          "priceDisplay": "CHF 1'298.00"
+        }
+      ]
+    },
+    {
+      "id": "1f2bd75c-cd5f-4eef-8979-e4c187c11db5",
+      "name": "Sony SEL 28-70F2.0GM",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-fe-28-70mm-f2-gm-4-jahre-swiss-garantie-a167345",
+        "https://www.pmphotomedia.ch/product/sony-sel-2870-gm-f2-24363/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-28-70mm-f2-gm-sony-e-vollformat-objektiv-52972374",
+        "https://sc-schweiz.ch/product/sony-sel-28-70-gm-f2-0-zoom-objektiv-vollformat-13906/"
+      ],
+      "cheapestPrice": 3378.0,
+      "cheapestPriceDisplay": "CHF 3'378.00",
+      "cheapestShop": "foto-zumstein.ch",
+      "lastScrape": "2026-04-10T07:20:03.176212+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 3378.0,
+          "priceDisplay": "CHF 3'378.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 3378.0,
+          "priceDisplay": "CHF 3'378.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 3378.0,
+          "priceDisplay": "CHF 3'378.00"
+        }
+      ]
+    },
+    {
+      "id": "2b7749f2-c4de-4876-946f-3cb593a64365",
+      "name": "Sony SEL 12-24GM",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-e-mount-fe-12-24mm-gm-f2-8-4-jahre-swiss-garantie-a127152",
+        "https://www.pmphotomedia.ch/product/sony-sel-1224-gm-f2-8-18187/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-12-24mm-f28-gm-sony-e-vollformat-objektiv-13410053",
+        "https://sc-schweiz.ch/product/sony-sel-12-24gm-f2-8-ultraweitwinkel-11492/"
+      ],
+      "cheapestPrice": 2298.0,
+      "cheapestPriceDisplay": "CHF 2'298.00",
+      "cheapestShop": "foto-zumstein.ch",
+      "lastScrape": "2026-04-10T07:20:07.273837+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 2298.0,
+          "priceDisplay": "CHF 2'298.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 2298.0,
+          "priceDisplay": "CHF 2'298.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 2298.0,
+          "priceDisplay": "CHF 2'298.00"
+        }
+      ]
+    },
+    {
+      "id": "4f7ea429-7fe9-4dfb-b9c9-eb9a8272f050",
+      "name": "Sony SEL 16-55G",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-e-mount-apsc-16-55mm-f2-8-g-4-jahre-swiss-garantie-a073076",
+        "https://www.pmphotomedia.ch/product/sony-sel-1655-g-f2-8-17219/",
+        "https://www.digitec.ch/de/s1/product/sony-e-16-55mm-f28-g-sony-e-aps-c-dx-objektiv-11819242",
+        "https://sc-schweiz.ch/product/sony-sel-16-55-f28-g-aps-c-11000/"
+      ],
+      "cheapestPrice": 794.0,
+      "cheapestPriceDisplay": "CHF 794.00",
+      "cheapestShop": "digitec.ch",
+      "lastScrape": "2026-04-10T07:20:11.810433+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 794.0,
+          "priceDisplay": "CHF 794.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 794.0,
+          "priceDisplay": "CHF 794.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 794.0,
+          "priceDisplay": "CHF 794.00"
+        }
+      ]
+    },
+    {
+      "id": "e9ea38bd-3f59-4041-9556-28a8b2618218",
+      "name": "Sony SEL 20 F1.8 G",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-fe-20mm-f1-8-g-4-jahre-swiss-garantie-a124045",
+        "https://www.pmphotomedia.ch/product/sony-sel-20-f1-8-g-17864/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-20mm-f18-g-sony-e-vollformat-objektiv-12804229",
+        "https://sc-schweiz.ch/product/sony-sel-20-f18-g-weitwinkelobjektiv-11290/"
+      ],
+      "cheapestPrice": 736.0,
+      "cheapestPriceDisplay": "CHF 736.00",
+      "cheapestShop": "digitec.ch",
+      "lastScrape": "2026-04-10T07:20:16.512114+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 736.0,
+          "priceDisplay": "CHF 736.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 736.0,
+          "priceDisplay": "CHF 736.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 736.0,
+          "priceDisplay": "CHF 736.00"
+        }
+      ]
+    },
+    {
+      "id": "335370af-c37c-4d85-a39d-1893322f91f6",
+      "name": "Sony SEL 24GM",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-fe-24mm-f1-4-gm-4-jahre-swiss-garantie-a055182",
+        "https://www.pmphotomedia.ch/product/sony-sel-24-f1-4-gm-16220/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-24mm-f14-gm-sony-e-vollformat-objektiv-9707304",
+        "https://sc-schweiz.ch/product/sony-sel-24-f-14-gm-fe-lens-24mm-g-master-10335/"
+      ],
+      "cheapestPrice": 1106.0,
+      "cheapestPriceDisplay": "CHF 1'106.00",
+      "cheapestShop": "digitec.ch",
+      "lastScrape": "2026-04-10T07:20:20.364387+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 1106.0,
+          "priceDisplay": "CHF 1'106.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 1106.0,
+          "priceDisplay": "CHF 1'106.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 1106.0,
+          "priceDisplay": "CHF 1'106.00"
+        }
+      ]
+    },
+    {
+      "id": "ec170e4f-4dcc-475a-a0c6-f2da390401c8",
+      "name": "Sony SEL 35GM",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-fe-35mm-f1-4-gm-4-jahre-swiss-garantie-a130722",
+        "https://www.pmphotomedia.ch/product/sony-sel-35-f1-4-gm-18785/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-35mm-f14-gm-sony-e-vollformat-objektiv-14596684",
+        "https://sc-schweiz.ch/product/sony-sel-35-f14-gm-vollformat-11772/"
+      ],
+      "cheapestPrice": 1119.0,
+      "cheapestPriceDisplay": "CHF 1'119.00",
+      "cheapestShop": "digitec.ch",
+      "lastScrape": "2026-04-10T07:20:24.152866+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 1119.0,
+          "priceDisplay": "CHF 1'119.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 1119.0,
+          "priceDisplay": "CHF 1'119.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 1119.0,
+          "priceDisplay": "CHF 1'119.00"
+        }
+      ]
+    },
+    {
+      "id": "a840cd19-5a18-4e9f-8b90-cb49ba1624a4",
+      "name": "Sony SEL 50 F1.2 GM",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-fe-50mm-f1-2-gm-4-jahre-swiss-garantie-a131485",
+        "https://www.pmphotomedia.ch/product/sony-sel-50-f1-2-gm-19017/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-50mm-f12-gm-sony-e-vollformat-objektiv-15249328",
+        "https://sc-schweiz.ch/product/sony-sel-50-f12-gm-full-frame-objektiv-11903/"
+      ],
+      "cheapestPrice": 2199.0,
+      "cheapestPriceDisplay": "CHF 2'199.00",
+      "cheapestShop": "digitec.ch",
+      "lastScrape": "2026-04-10T07:20:28.261824+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 2199.0,
+          "priceDisplay": "CHF 2'199.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 2199.0,
+          "priceDisplay": "CHF 2'199.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 2199.0,
+          "priceDisplay": "CHF 2'199.00"
+        }
+      ]
+    },
+    {
+      "id": "3326528f-9a0d-4cd6-b369-25fb763643a9",
+      "name": "Sony SEL 85 GM II",
+      "category": "Objektiv",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-fe-85mm-f1-4-gm-ii-4-jahre-swiss-garantie-a162921",
+        "https://www.pmphotomedia.ch/product/sony-sel-85-f1-4-gm2-22971/",
+        "https://www.digitec.ch/de/s1/product/sony-fe-85mm-f14-gm-ii-sony-e-vollformat-objektiv-47985953",
+        "https://sc-schweiz.ch/product/sony-sel-85-f14-gm2b-objektiv-vollformat-13799/"
+      ],
+      "cheapestPrice": 1978.0,
+      "cheapestPriceDisplay": "CHF 1'978.00",
+      "cheapestShop": "foto-zumstein.ch",
+      "lastScrape": "2026-04-10T07:20:32.260419+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 1978.0,
+          "priceDisplay": "CHF 1'978.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 1978.0,
+          "priceDisplay": "CHF 1'978.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 1978.0,
+          "priceDisplay": "CHF 1'978.00"
+        }
+      ]
+    },
+    {
+      "id": "3816e398-9f3f-4ee3-968a-f3263877747b",
+      "name": "Sony Alpha 7CII",
+      "category": "Kamera",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-alpha-a7c-mark-ii-body-silver-4-jahre-swiss-garantie-a149867",
+        "https://www.pmphotomedia.ch/product/sony-ilce-7cm2s-body-alpha-7c-ii-22297/",
+        "https://www.digitec.ch/de/s1/product/sony-alpha-7cii-33-mpx-vollformat-kamera-37757808",
+        "https://sc-schweiz.ch/product/sony-ilce-7-cm2-s-gehaeuse-13282/"
+      ],
+      "cheapestPrice": 1598.0,
+      "cheapestPriceDisplay": "CHF 1'598.00",
+      "cheapestShop": "foto-zumstein.ch",
+      "lastScrape": "2026-04-10T07:20:36.584055+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 1598.0,
+          "priceDisplay": "CHF 1'598.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 1598.0,
+          "priceDisplay": "CHF 1'598.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 1598.0,
+          "priceDisplay": "CHF 1'598.00"
+        }
+      ]
+    },
+    {
+      "id": "21ed7366-2f5d-4781-aaee-ac7ee0531cd5",
+      "name": "ILME FX 3",
+      "category": "Kamera",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-cinema-line-ilme-fx3a-body-4-jahre-swiss-garantie-inkl-300-rabatt-a176918",
+        "https://www.pmphotomedia.ch/product/sony-ilme-fx3ab-25157/",
+        "https://www.digitec.ch/de/s1/product/sony-fx3-a-cinema-line-1210-mpx-120p-videokamera-58291280",
+        "https://sc-schweiz.ch/product/sony-ilme-fx3ab-cinema-line-14251/"
+      ],
+      "cheapestPrice": 3998.0,
+      "cheapestPriceDisplay": "CHF 3'998.00",
+      "cheapestShop": "pmphotomedia.ch",
+      "lastScrape": "2026-04-10T07:20:40.894355+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 3998.0,
+          "priceDisplay": "CHF 3'998.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 3998.0,
+          "priceDisplay": "CHF 3'998.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 3998.0,
+          "priceDisplay": "CHF 3'998.00"
+        }
+      ]
+    },
+    {
+      "id": "26efef56-e670-40e1-8f52-fd3b14c97b51",
+      "name": "Sony VG-C4EM",
+      "category": "Zubehör",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-vgc-4em-vertical-grip-alpha-7rm4-alpha-9-a072425",
+        "https://www.pmphotomedia.ch/product/sony-vg-c4em-batteriegriff-17049/",
+        "https://www.digitec.ch/de/s1/product/sony-vg-c4em-batteriegriff-batteriegriff-11481792",
+        "https://sc-schweiz.ch/product/sony-vg-c4em-handgriff-zu-ilce-7rm4-10897/"
+      ],
+      "cheapestPrice": 296.0,
+      "cheapestPriceDisplay": "CHF 296.00",
+      "cheapestShop": "digitec.ch",
+      "lastScrape": "2026-04-10T07:20:45.255249+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 296.0,
+          "priceDisplay": "CHF 296.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 296.0,
+          "priceDisplay": "CHF 296.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 296.0,
+          "priceDisplay": "CHF 296.00"
+        }
+      ]
+    },
+    {
+      "id": "b5bc0e42-8312-44ec-9465-fb231c36a033",
+      "name": "Sony ECM-M1",
+      "category": "Zubehör",
+      "urls": [
+        "https://foto-zumstein.ch/de/sony-ecm-m1-shotgun-mikrofon-a148425",
+        "https://www.pmphotomedia.ch/product/sony-ecm-m1-21958/",
+        "https://www.digitec.ch/de/s1/product/sony-ecm-m1-mikrofon-37001160",
+        "https://sc-schweiz.ch/product/sony-ecm-m1-compact-shotgun-microphone-13221/"
+      ],
+      "cheapestPrice": 238.0,
+      "cheapestPriceDisplay": "CHF 238.00",
+      "cheapestShop": "digitec.ch",
+      "lastScrape": "2026-04-10T07:20:49.586679+00:00",
+      "history": [
+        {
+          "date": "2026-04-08",
+          "price": 238.0,
+          "priceDisplay": "CHF 238.00"
+        },
+        {
+          "date": "2026-04-08",
+          "price": 238.0,
+          "priceDisplay": "CHF 238.00"
+        },
+        {
+          "date": "2026-04-10",
+          "price": 238.0,
+          "priceDisplay": "CHF 238.00"
+        }
+      ]
+    }
+  ],
+  "scheduler": {
+    "enabled": false,
+    "time": "08:00",
+    "frequency": "daily",
+    "skip_days": [],
+    "last_refresh": null,
+    "next_refresh": null
+  }
+}

@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preisvergleich</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #21263a;
+      --border: #2e3450;
+      --accent: #6366f1;
+      --accent2: #818cf8;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --green: #22c55e;
+      --red: #ef4444;
+      --yellow: #f59e0b;
+      --radius: 14px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    header { text-align: center; margin-bottom: 2.5rem; }
+    header h1 {
+      font-size: 2.2rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--accent2), #a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 0.5rem;
+    }
+    header p { color: var(--muted); font-size: 1rem; }
+
+    /* ── Section titles ── */
+    .section-title {
+      font-size: 1rem; font-weight: 600; color: var(--accent2);
+      margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+
+    /* ── Objects list ── */
+    .objects-section { margin-bottom: 2rem; }
+    .objects-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+
+    .objects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 0.75rem;
+    }
+    @media (max-width: 640px) {
+      .objects-grid { grid-template-columns: 1fr; }
+    }
+
+    .object-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      position: relative;
+    }
+    .object-card:hover { border-color: var(--accent); background: var(--surface2); }
+    .object-card.active { border-color: var(--accent); }
+
+    .object-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
+    .object-name { font-weight: 600; font-size: 0.95rem; line-height: 1.3; }
+    .object-category {
+      font-size: 0.68rem; font-weight: 700; padding: 0.2rem 0.55rem;
+      border-radius: 99px; background: rgba(99,102,241,0.15); color: var(--accent2);
+      text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; flex-shrink: 0;
+    }
+    .object-meta { font-size: 0.75rem; color: var(--muted); margin-top: 0.4rem; }
+
+    .object-actions {
+      display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem;
+    }
+    .btn-sm {
+      font-size: 0.78rem; padding: 0.35rem 0.75rem; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--surface2);
+      color: var(--text); cursor: pointer; transition: all 0.15s;
+    }
+    .btn-sm:hover { border-color: var(--accent); color: var(--accent2); }
+    .btn-sm.danger:hover { border-color: var(--red); color: var(--red); }
+    .btn-sm.primary {
+      background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600;
+    }
+    .btn-sm.primary:hover { opacity: 0.85; }
+
+    .empty-objects {
+      text-align: center; padding: 2rem; color: var(--muted);
+      background: var(--surface); border: 1px dashed var(--border);
+      border-radius: var(--radius); font-size: 0.9rem;
+    }
+
+    /* ── Category filter bar ── */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+    .filter-btn {
+      font-size: 0.78rem; font-weight: 600; padding: 0.35rem 0.9rem;
+      border-radius: 99px; border: 1px solid var(--border);
+      background: var(--surface2); color: var(--muted);
+      cursor: pointer; transition: all 0.15s; white-space: nowrap;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--accent2); }
+    .filter-btn.active {
+      background: rgba(99,102,241,0.18); border-color: var(--accent); color: var(--accent2);
+    }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6); z-index: 100;
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.75rem;
+      width: 100%; max-width: 520px; max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1.25rem; }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem; }
+    .form-input {
+      width: 100%; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 9px; padding: 0.65rem 1rem; color: var(--text);
+      font-size: 0.9rem; outline: none; transition: border-color 0.2s;
+    }
+    .form-input:focus { border-color: var(--accent); }
+    .form-input::placeholder { color: var(--muted); }
+
+    .modal-url-list { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .modal-url-row { display: flex; gap: 0.5rem; align-items: center; }
+    .modal-url-row .form-input { flex: 1; }
+    .btn-remove-url {
+      background: none; border: none; color: var(--muted); cursor: pointer;
+      font-size: 1.1rem; padding: 0.25rem 0.4rem; border-radius: 6px; line-height: 1;
+      transition: color 0.15s;
+    }
+    .btn-remove-url:hover { color: var(--red); }
+
+    .modal-footer { display: flex; gap: 0.6rem; margin-top: 1.25rem; justify-content: flex-end; }
+    .btn-cancel {
+      padding: 0.65rem 1.25rem; border: 1px solid var(--border); border-radius: 9px;
+      background: none; color: var(--muted); cursor: pointer; font-size: 0.9rem;
+      transition: all 0.15s;
+    }
+    .btn-cancel:hover { border-color: var(--text); color: var(--text); }
+    .btn-save {
+      padding: 0.65rem 1.5rem; border: none; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      color: #fff; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-save:hover { opacity: 0.88; }
+
+    .btn-add-url {
+      background: none; border: 1px dashed var(--border); border-radius: 9px;
+      color: var(--muted); padding: 0.45rem 1rem; font-size: 0.82rem;
+      cursor: pointer; width: 100%; transition: all 0.2s; margin-bottom: 0.25rem;
+    }
+    .btn-add-url:hover { border-color: var(--accent); color: var(--accent2); }
+
+    /* ── Bulk Refresh button ── */
+    .btn-refresh {
+      padding: 0.55rem 1.1rem; border: 1px solid var(--border); border-radius: 9px;
+      background: var(--surface2); color: var(--muted); font-size: 0.85rem;
+      font-weight: 600; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+    }
+    .btn-refresh:hover { border-color: var(--accent); color: var(--accent2); }
+    .btn-refresh:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* ── Bulk Refresh progress ── */
+    .bulk-progress-text { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem; }
+    .bulk-progress-bar-track {
+      height: 6px; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 99px; overflow: hidden;
+    }
+    .bulk-progress-bar-fill {
+      height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 99px; transition: width 0.4s ease;
+    }
+
+    /* ── Object card price data ── */
+    .object-cheapest { display: flex; align-items: baseline; gap: 0.35rem; margin-top: 0.5rem; }
+    .object-cheapest-price { font-size: 0.92rem; font-weight: 700; color: var(--green); }
+    .object-cheapest-shop { font-size: 0.7rem; color: var(--muted); }
+    .object-last-scrape { font-size: 0.68rem; color: var(--muted); margin-top: 0.15rem; }
+    .price-badge {
+      display: inline-flex; align-items: center; gap: 0.2rem;
+      font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.45rem;
+      border-radius: 99px; margin-left: 0.4rem; vertical-align: middle;
+    }
+    .price-badge.down { background: rgba(34,197,94,0.15); color: var(--green); }
+    .price-badge.up   { background: rgba(239,68,68,0.12); color: var(--red); }
+    .price-badge.flat { background: rgba(100,116,139,0.15); color: var(--muted); }
+
+    /* ── History chart modal ── */
+    .btn-chart {
+      background: none; border: 1px solid var(--border); border-radius: 7px;
+      color: var(--muted); font-size: 0.8rem; padding: 0.3rem 0.55rem;
+      cursor: pointer; transition: all 0.15s; line-height: 1;
+    }
+    .btn-chart:hover { border-color: var(--accent); color: var(--accent2); }
+    #historyModal { max-width: 620px; }
+    #historyModal h3 { margin-bottom: 0.25rem; }
+    .history-modal-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.25rem; }
+    .history-empty {
+      text-align: center; padding: 2.5rem; color: var(--muted); font-size: 0.9rem;
+      background: var(--surface2); border-radius: var(--radius);
+    }
+    #historyChartWrap { position: relative; height: 260px; }
+
+    /* ── New Object button ── */
+    .btn-new {
+      padding: 0.55rem 1.1rem; border: 1px solid var(--accent);
+      border-radius: 9px; background: rgba(99,102,241,0.1);
+      color: var(--accent2); font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-new:hover { background: rgba(99,102,241,0.2); }
+
+    /* ── Compare section ── */
+    .compare-section {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.75rem; margin-bottom: 2rem;
+    }
+    .compare-section-header {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;
+    }
+    .compare-context {
+      font-size: 0.82rem; color: var(--muted);
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.3rem 0.75rem;
+    }
+    .compare-context span { color: var(--accent2); font-weight: 600; }
+
+    .url-list { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.25rem; }
+    .url-row { display: flex; gap: 0.5rem; align-items: center; }
+    .url-num { font-size: 0.75rem; color: var(--muted); width: 1.2rem; text-align: right; flex-shrink: 0; }
+    .url-input {
+      flex: 1; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 9px; padding: 0.65rem 1rem; color: var(--text);
+      font-size: 0.9rem; outline: none; transition: border-color 0.2s;
+    }
+    .url-input:focus { border-color: var(--accent); }
+    .url-input::placeholder { color: var(--muted); }
+
+    .btn-add {
+      background: none; border: 1px dashed var(--border); border-radius: 9px;
+      color: var(--muted); padding: 0.55rem 1rem; font-size: 0.85rem;
+      cursor: pointer; width: 100%; transition: all 0.2s; margin-bottom: 1rem;
+    }
+    .btn-add:hover { border-color: var(--accent); color: var(--accent2); }
+
+    .btn-compare {
+      width: 100%; background: linear-gradient(135deg, var(--accent), #7c3aed);
+      border: none; border-radius: 10px; color: #fff; font-size: 1rem;
+      font-weight: 600; padding: 0.85rem; cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn-compare:hover { opacity: 0.9; }
+    .btn-compare:active { transform: scale(0.98); }
+    .btn-compare:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ── Loader ── */
+    .loader { display: none; text-align: center; padding: 2.5rem; }
+    .spinner {
+      width: 44px; height: 44px; border: 3px solid var(--border);
+      border-top-color: var(--accent); border-radius: 50%;
+      animation: spin 0.8s linear infinite; margin: 0 auto 1rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ── Error ── */
+    .error-box {
+      display: none; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3);
+      border-radius: var(--radius); padding: 1rem 1.25rem; color: var(--red);
+      margin-bottom: 1.5rem; font-size: 0.9rem;
+    }
+
+    /* ── Results ── */
+    #results { display: none; }
+    .results-header {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;
+    }
+    .results-header h2 { font-size: 1.1rem; font-weight: 600; }
+    .results-meta { font-size: 0.8rem; color: var(--muted); }
+
+    .table-wrap {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    thead th {
+      background: var(--surface2); padding: 0.85rem 1rem; text-align: left;
+      font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted);
+      border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    thead th.sortable { cursor: pointer; user-select: none; }
+    thead th.sortable:hover { color: var(--accent2); }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--surface2); }
+    td { padding: 1rem; vertical-align: middle; }
+
+    .td-rank { font-size: 1rem; text-align: center; width: 2.5rem; }
+    .td-product { display: flex; align-items: center; gap: 0.85rem; min-width: 200px; }
+    .product-img {
+      width: 54px; height: 54px; object-fit: contain;
+      border-radius: 8px; background: var(--surface2); flex-shrink: 0;
+    }
+    .product-img-placeholder {
+      width: 54px; height: 54px; background: var(--surface2);
+      border-radius: 8px; display: flex; align-items: center;
+      justify-content: center; font-size: 1.4rem; flex-shrink: 0;
+    }
+    .product-info { min-width: 0; }
+    .product-title {
+      font-weight: 500; font-size: 0.88rem; line-height: 1.4;
+      display: -webkit-box; -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .product-shop { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+    .td-price { font-size: 1.1rem; font-weight: 700; white-space: nowrap; }
+    .price-cheapest { color: var(--green); }
+    .price-expensive { color: var(--red); }
+    .price-mid { color: var(--text); }
+    .price-na { color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+    .badge {
+      display: inline-block; font-size: 0.65rem; font-weight: 700;
+      padding: 0.2rem 0.5rem; border-radius: 99px; text-transform: uppercase;
+      letter-spacing: 0.04em; margin-left: 0.4rem; vertical-align: middle;
+    }
+    .badge-cheapest { background: rgba(34,197,94,0.15); color: var(--green); }
+    .badge-expensive { background: rgba(239,68,68,0.12); color: var(--red); }
+    .td-diff { font-size: 0.85rem; white-space: nowrap; }
+    .diff-save { color: var(--green); }
+    .diff-more { color: var(--red); }
+    .diff-base { color: var(--muted); }
+    .td-link a {
+      color: var(--accent2); font-size: 0.8rem; text-decoration: none;
+      display: flex; align-items: center; gap: 0.3rem;
+    }
+    .td-link a:hover { text-decoration: underline; }
+
+    .summary-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.75rem; margin-top: 1.25rem;
+    }
+    .summary-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1rem 1.25rem;
+    }
+    .summary-card .label {
+      font-size: 0.72rem; color: var(--muted); text-transform: uppercase;
+      letter-spacing: 0.05em; margin-bottom: 0.35rem;
+    }
+    .summary-card .value { font-size: 1.3rem; font-weight: 700; }
+    .summary-card .value.green { color: var(--green); }
+    .summary-card .value.red { color: var(--red); }
+    .summary-card .sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+
+    /* ── Scheduler Panel ── */
+    .scheduler-section { margin-bottom: 2rem; }
+    .scheduler-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .sched-row {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .sched-row label { font-size: 0.85rem; color: var(--muted); }
+    .sched-row input[type="time"],
+    .sched-row select {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text);
+      font-size: 0.9rem; padding: 0.35rem 0.65rem; cursor: pointer;
+    }
+    .sched-row input[type="time"]:focus,
+    .sched-row select:focus { outline: 2px solid var(--accent); }
+    .sched-row > span:first-child { font-size: 0.85rem; color: var(--muted); }
+    .sched-days { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .sched-day-label {
+      display: flex; align-items: center; gap: 0.3rem;
+      font-size: 0.82rem; color: var(--text);
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.25rem 0.6rem; cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .sched-day-label:has(input:checked) {
+      border-color: var(--accent); background: rgba(99,102,241,0.15); color: var(--accent2);
+    }
+    .sched-day-label input { display: none; }
+    .sched-status {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .sched-status strong { color: var(--text); }
+    /* Toggle switch */
+    .toggle-switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider {
+      position: absolute; inset: 0; border-radius: 24px;
+      background: var(--surface2); border: 1px solid var(--border);
+      cursor: pointer; transition: background 0.2s, border-color 0.2s;
+    }
+    .toggle-slider::before {
+      content: ""; position: absolute;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--muted); top: 2px; left: 2px;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .toggle-switch input:checked + .toggle-slider { background: var(--accent); border-color: var(--accent); }
+    .toggle-switch input:checked + .toggle-slider::before { transform: translateX(20px); background: #fff; }
+    .sched-toggle-row { display: flex; align-items: center; justify-content: space-between; }
+    .sched-toggle-label { font-size: 0.95rem; font-weight: 600; }
+    .sched-save-row { display: flex; align-items: center; gap: 0.75rem; }
+    .sched-saved-msg { font-size: 0.82rem; color: var(--green); opacity: 0; transition: opacity 0.4s; }
+    .sched-saved-msg.visible { opacity: 1; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🛒 Preisvergleich</h1>
+    <p>Objekte verwalten und Preise jederzeit vergleichen</p>
+  </header>
+
+  <!-- Objects Section -->
+  <div class="objects-section">
+    <div class="objects-header">
+      <div class="section-title" style="margin-bottom:0">📦 Meine Objekte</div>
+      <div style="display:flex;gap:0.5rem;align-items:center;">
+        <button class="btn-refresh" id="btnBulkRefresh" onclick="startBulkRefresh()">↻ Alle Preise aktualisieren</button>
+        <button class="btn-new" onclick="openNewModal()">+ Neues Objekt</button>
+      </div>
+    </div>
+    <div id="bulkProgressWrap" style="display:none;margin-bottom:1rem;">
+      <div class="bulk-progress-text" id="bulkProgressText">Wird vorbereitet…</div>
+      <div class="bulk-progress-bar-track">
+        <div class="bulk-progress-bar-fill" id="bulkProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+    <div id="filterBar" class="filter-bar"></div>
+    <div id="objectsGrid" class="objects-grid">
+      <div class="empty-objects" id="emptyObjects">
+        Noch keine Objekte gespeichert.<br>Klicke auf „+ Neues Objekt" um zu starten.
+      </div>
+    </div>
+  </div>
+
+  <!-- Scheduler Section -->
+  <div class="scheduler-section">
+    <div class="section-title">⏰ Automatischer Refresh</div>
+    <div class="scheduler-card">
+      <div class="sched-toggle-row">
+        <span class="sched-toggle-label">Automatisch aktualisieren</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="schedEnabled">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="sched-row">
+        <label>Uhrzeit</label>
+        <input type="time" id="schedTime" value="08:00">
+        <label>Häufigkeit</label>
+        <select id="schedFreq">
+          <option value="daily">1× täglich</option>
+          <option value="twice_daily">2× täglich</option>
+          <option value="hourly">Stündlich</option>
+        </select>
+      </div>
+      <div class="sched-row">
+        <span>Überspringen:</span>
+        <div class="sched-days" id="schedDays"></div>
+      </div>
+      <div class="sched-status">
+        <span>Nächster Refresh: <strong id="schedNext">—</strong></span>
+        <span>Letzter Refresh: <strong id="schedLast">—</strong></span>
+      </div>
+      <div class="sched-save-row">
+        <button class="btn-sm primary" onclick="saveScheduler()">Speichern</button>
+        <span class="sched-saved-msg" id="schedSavedMsg">Gespeichert ✓</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare Section -->
+  <div class="compare-section">
+    <div class="compare-section-header">
+      <div class="section-title" style="margin-bottom:0">🔗 Links zum Vergleichen</div>
+      <div class="compare-context" id="compareContext" style="display:none">
+        Objekt: <span id="compareContextName"></span>
+      </div>
+    </div>
+    <div class="url-list" id="urlList">
+      <div class="url-row">
+        <span class="url-num">1</span>
+        <input type="url" class="url-input" placeholder="https://www.amazon.de/dp/..." />
+      </div>
+      <div class="url-row">
+        <span class="url-num">2</span>
+        <input type="url" class="url-input" placeholder="https://www.mediamarkt.de/..." />
+      </div>
+      <div class="url-row">
+        <span class="url-num">3</span>
+        <input type="url" class="url-input" placeholder="https://www.saturn.de/..." />
+      </div>
+    </div>
+    <button class="btn-add" id="btnAdd" onclick="addRow()">+ Weiteren Shop hinzufügen</button>
+    <button class="btn-compare" id="btnCompare" onclick="compare()">Preise vergleichen</button>
+  </div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="spinner"></div>
+    <p>Preise werden abgerufen…</p>
+  </div>
+
+  <!-- Error -->
+  <div class="error-box" id="errorBox"></div>
+
+  <!-- Results -->
+  <div id="results">
+    <div class="results-header">
+      <h2>Vergleichsergebnis</h2>
+      <span class="results-meta" id="resultsMeta"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Produkt</th>
+            <th class="sortable" onclick="sortByPrice()">Preis ↕</th>
+            <th>Ersparnis</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="summary-bar" id="summaryBar"></div>
+  </div>
+</div>
+
+<!-- Modal: Preishistorie -->
+<div class="modal-overlay" id="historyModalOverlay" onclick="closeHistoryModalOnOverlay(event)">
+  <div class="modal" id="historyModal">
+    <h3 id="historyModalTitle">Preishistorie</h3>
+    <div class="history-modal-sub" id="historyModalSub"></div>
+    <div id="historyChartWrap"><canvas id="historyChart"></canvas></div>
+    <div class="history-empty" id="historyEmpty" style="display:none">Noch keine Daten — starte einen Bulk-Refresh um die erste Messung zu speichern.</div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeHistoryModal()">Schliessen</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Neues Objekt / Bearbeiten -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnOverlay(event)">
+  <div class="modal">
+    <h3 id="modalTitle">Neues Objekt anlegen</h3>
+    <div class="form-group">
+      <label>Name *</label>
+      <input type="text" class="form-input" id="modalName" placeholder="z.B. Sony A7 IV" />
+    </div>
+    <div class="form-group">
+      <label>Kategorie</label>
+      <input type="text" class="form-input" id="modalCategory" placeholder="z.B. Kamera, Objektiv, Zubehör …" />
+    </div>
+    <div class="form-group">
+      <label>Shop-Links</label>
+      <div class="modal-url-list" id="modalUrlList"></div>
+      <button class="btn-add-url" onclick="addModalUrl()">+ Link hinzufügen</button>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Abbrechen</button>
+      <button class="btn-save" onclick="saveObject()">Speichern</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let lastResults = [];
+  let sortAsc = true;
+  let editingId = null;
+  let activeObjectId = null;
+  let allObjects = [];
+  let activeFilter = "all";
+  let bulkRefreshSource = null;
+
+  const DAYS = [
+    { key: "monday",    label: "Mo" },
+    { key: "tuesday",   label: "Di" },
+    { key: "wednesday", label: "Mi" },
+    { key: "thursday",  label: "Do" },
+    { key: "friday",    label: "Fr" },
+    { key: "saturday",  label: "Sa" },
+    { key: "sunday",    label: "So" },
+  ];
+
+  // ── Init ──
+  loadObjects();
+  buildDayCheckboxes();
+  loadScheduler();
+  window.addEventListener("beforeunload", () => {
+    if (bulkRefreshSource) bulkRefreshSource.close();
+  });
+
+  async function loadObjects() {
+    const res = await fetch("/objects");
+    allObjects = await res.json();
+    renderFilterBar();
+    applyFilter();
+  }
+
+  function renderFilterBar() {
+    const bar = document.getElementById("filterBar");
+    const cats = [...new Set(allObjects.map(o => o.category).filter(Boolean))];
+    bar.innerHTML = "";
+    ["all", ...cats].forEach(val => {
+      const btn = document.createElement("button");
+      btn.className = "filter-btn" + (activeFilter === val ? " active" : "");
+      btn.textContent = val === "all" ? "Alle" : val;
+      btn.onclick = () => { activeFilter = val; renderFilterBar(); applyFilter(); };
+      bar.appendChild(btn);
+    });
+    // Hide bar if no categories exist
+    bar.style.display = cats.length ? "flex" : "none";
+  }
+
+  function applyFilter() {
+    const filtered = activeFilter === "all"
+      ? allObjects
+      : allObjects.filter(o => o.category === activeFilter);
+    renderObjects(filtered);
+  }
+
+  function renderObjects(objects) {
+    const grid = document.getElementById("objectsGrid");
+    const empty = document.getElementById("emptyObjects");
+    grid.innerHTML = "";
+
+    if (!objects.length) {
+      grid.appendChild(empty);
+      empty.style.display = "block";
+      return;
+    }
+
+    objects.forEach(obj => {
+      const card = document.createElement("div");
+      card.className = "object-card" + (obj.id === activeObjectId ? " active" : "");
+      card.dataset.id = obj.id;
+
+      let priceBadgeHtml = "";
+      const hist = obj.history || [];
+      if (hist.length >= 2) {
+        const prev = hist[hist.length - 2].price;
+        const curr = hist[hist.length - 1].price;
+        const diff = curr - prev;
+        const absDiff = Math.abs(diff).toLocaleString("de-CH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (diff < 0)      priceBadgeHtml = `<span class="price-badge down">↓ CHF ${absDiff}</span>`;
+        else if (diff > 0) priceBadgeHtml = `<span class="price-badge up">↑ CHF ${absDiff}</span>`;
+        else               priceBadgeHtml = `<span class="price-badge flat">=</span>`;
+      }
+
+      let cheapestHtml = "";
+      if (obj.cheapestPriceDisplay && obj.cheapestPrice != null) {
+        const shopSpan = obj.cheapestShop
+          ? `<span class="object-cheapest-shop">bei ${esc(obj.cheapestShop)}</span>` : "";
+        cheapestHtml = `<div class="object-cheapest">
+          <span class="object-cheapest-price">${esc(obj.cheapestPriceDisplay)}</span>${shopSpan}${priceBadgeHtml}
+        </div>`;
+      }
+
+      let lastScrapeHtml = "";
+      if (obj.lastScrape) {
+        const d = new Date(obj.lastScrape);
+        const formatted = d.toLocaleDateString("de-CH", { day: "2-digit", month: "2-digit", year: "numeric" })
+          + ", " + d.toLocaleTimeString("de-CH", { hour: "2-digit", minute: "2-digit" });
+        lastScrapeHtml = `<div class="object-last-scrape">zuletzt: ${formatted}</div>`;
+      }
+
+      card.innerHTML = `
+        <div class="object-card-top">
+          <div class="object-name">${esc(obj.name)}</div>
+          ${obj.category ? `<span class="object-category">${esc(obj.category)}</span>` : ""}
+        </div>
+        <div class="object-meta">${obj.urls.length} Link${obj.urls.length !== 1 ? "s" : ""} gespeichert</div>
+        ${cheapestHtml}
+        ${lastScrapeHtml}
+        <div class="object-actions">
+          <button class="btn-sm primary" onclick="loadObjectForCompare('${obj.id}')">▶ Vergleichen</button>
+          <button class="btn-chart" onclick="openHistoryModal('${obj.id}')" title="Preishistorie">📈</button>
+          <button class="btn-sm" onclick="openEditModal('${obj.id}')">Bearbeiten</button>
+          <button class="btn-sm danger" onclick="deleteObject('${obj.id}')">Löschen</button>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+
+  // ── Load object into compare panel ──
+  async function loadObjectForCompare(id) {
+    const res = await fetch("/objects");
+    const objects = await res.json();
+    const obj = objects.find(o => o.id === id);
+    if (!obj) return;
+
+    activeObjectId = id;
+    allObjects = objects;
+    renderFilterBar();
+    applyFilter();
+
+    // Fill URL inputs
+    const list = document.getElementById("urlList");
+    list.innerHTML = "";
+    const urls = obj.urls.length >= 2 ? obj.urls : [...obj.urls, ...Array(2 - obj.urls.length).fill("")];
+    urls.forEach((url, i) => {
+      const row = document.createElement("div");
+      row.className = "url-row";
+      row.innerHTML = `<span class="url-num">${i + 1}</span>
+        <input type="url" class="url-input" value="${esc(url)}" placeholder="https://..." />`;
+      list.appendChild(row);
+    });
+
+    const btnAdd = document.getElementById("btnAdd");
+    btnAdd.style.display = urls.length >= 6 ? "none" : "block";
+
+    document.getElementById("compareContext").style.display = "block";
+    document.getElementById("compareContextName").textContent = obj.name;
+
+    document.getElementById("results").style.display = "none";
+    document.getElementById("errorBox").style.display = "none";
+
+    document.querySelector(".compare-section").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ── Compare ──
+  function addRow() {
+    const list = document.getElementById("urlList");
+    const count = list.querySelectorAll(".url-row").length;
+    if (count >= 6) { document.getElementById("btnAdd").style.display = "none"; return; }
+    const row = document.createElement("div");
+    row.className = "url-row";
+    row.innerHTML = `<span class="url-num">${count + 1}</span>
+      <input type="url" class="url-input" placeholder="https://..." />`;
+    list.appendChild(row);
+    if (count + 1 >= 6) document.getElementById("btnAdd").style.display = "none";
+  }
+
+  function getUrls() {
+    return Array.from(document.querySelectorAll("#urlList .url-input"))
+      .map(i => i.value.trim()).filter(v => v);
+  }
+
+  async function compare() {
+    const urls = getUrls();
+    if (urls.length < 2) { showError("Bitte mindestens 2 Links eingeben."); return; }
+
+    document.getElementById("loader").style.display = "block";
+    document.getElementById("results").style.display = "none";
+    document.getElementById("errorBox").style.display = "none";
+    document.getElementById("btnCompare").disabled = true;
+
+    try {
+      const resp = await fetch("/compare", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ urls }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || "Unbekannter Fehler");
+      lastResults = data.results;
+      renderResults(data.results);
+
+      // Auto-save URLs back to active object
+      if (activeObjectId) {
+        await fetch(`/objects/${activeObjectId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ urls }),
+        });
+        loadObjects();
+      }
+    } catch (e) {
+      showError("Fehler: " + e.message);
+    } finally {
+      document.getElementById("loader").style.display = "none";
+      document.getElementById("btnCompare").disabled = false;
+    }
+  }
+
+  // ── Modal ──
+  function openNewModal() {
+    editingId = null;
+    document.getElementById("modalTitle").textContent = "Neues Objekt anlegen";
+    document.getElementById("modalName").value = "";
+    document.getElementById("modalCategory").value = "";
+    document.getElementById("modalUrlList").innerHTML = "";
+    addModalUrl(); addModalUrl();
+    document.getElementById("modalOverlay").classList.add("open");
+    document.getElementById("modalName").focus();
+  }
+
+  async function openEditModal(id) {
+    const res = await fetch("/objects");
+    const objects = await res.json();
+    const obj = objects.find(o => o.id === id);
+    if (!obj) return;
+
+    editingId = id;
+    document.getElementById("modalTitle").textContent = "Objekt bearbeiten";
+    document.getElementById("modalName").value = obj.name;
+    document.getElementById("modalCategory").value = obj.category || "";
+    const urlList = document.getElementById("modalUrlList");
+    urlList.innerHTML = "";
+    const urls = obj.urls.length ? obj.urls : ["", ""];
+    urls.forEach(u => addModalUrl(u));
+    document.getElementById("modalOverlay").classList.add("open");
+    document.getElementById("modalName").focus();
+  }
+
+  function addModalUrl(value = "") {
+    const list = document.getElementById("modalUrlList");
+    const row = document.createElement("div");
+    row.className = "modal-url-row";
+    row.innerHTML = `
+      <input type="url" class="form-input modal-url-input" placeholder="https://..." value="${esc(value)}" />
+      <button class="btn-remove-url" onclick="this.parentElement.remove()" title="Entfernen">✕</button>`;
+    list.appendChild(row);
+  }
+
+  function closeModal() {
+    document.getElementById("modalOverlay").classList.remove("open");
+  }
+
+  function closeModalOnOverlay(e) {
+    if (e.target === document.getElementById("modalOverlay")) closeModal();
+  }
+
+  async function saveObject() {
+    const name = document.getElementById("modalName").value.trim();
+    const category = document.getElementById("modalCategory").value.trim();
+    const urls = Array.from(document.querySelectorAll(".modal-url-input"))
+      .map(i => i.value.trim()).filter(v => v);
+
+    if (!name) { document.getElementById("modalName").focus(); return; }
+
+    if (editingId) {
+      await fetch(`/objects/${editingId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, category, urls }),
+      });
+    } else {
+      const res = await fetch("/objects", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, category }),
+      });
+      const obj = await res.json();
+      if (urls.length) {
+        await fetch(`/objects/${obj.id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ urls }),
+        });
+      }
+    }
+
+    closeModal();
+    loadObjects();
+  }
+
+  async function deleteObject(id) {
+    if (!confirm("Objekt wirklich löschen?")) return;
+    await fetch(`/objects/${id}`, { method: "DELETE" });
+    if (activeObjectId === id) {
+      activeObjectId = null;
+      document.getElementById("compareContext").style.display = "none";
+      document.getElementById("urlList").innerHTML = `
+        <div class="url-row"><span class="url-num">1</span><input type="url" class="url-input" placeholder="https://www.amazon.de/dp/..." /></div>
+        <div class="url-row"><span class="url-num">2</span><input type="url" class="url-input" placeholder="https://www.mediamarkt.de/..." /></div>
+        <div class="url-row"><span class="url-num">3</span><input type="url" class="url-input" placeholder="https://www.saturn.de/..." /></div>`;
+      document.getElementById("btnAdd").style.display = "block";
+    }
+    loadObjects();
+  }
+
+  // ── Results ──
+  function sortByPrice() {
+    sortAsc = !sortAsc;
+    const sorted = [...lastResults].sort((a, b) => {
+      if (a.price_value == null) return 1;
+      if (b.price_value == null) return -1;
+      return sortAsc ? a.price_value - b.price_value : b.price_value - a.price_value;
+    });
+    renderResults(sorted);
+  }
+
+  function detectCurrency(results) {
+    const first = results.find(r => r.price_display && r.price_display !== "N/A" && r.price_display !== "Fehler" && r.price_display !== "Blockiert");
+    if (!first) return "€";
+    if (first.price_display.startsWith("CHF")) return "CHF";
+    if (first.price_display.startsWith("$")) return "$";
+    return "€";
+  }
+
+  function renderResults(results) {
+    const currency = detectCurrency(results);
+    const valid = results.filter(r => r.price_value != null);
+    const minPrice = valid.length ? Math.min(...valid.map(r => r.price_value)) : null;
+    const maxPrice = valid.length ? Math.max(...valid.map(r => r.price_value)) : null;
+    const savings = minPrice != null && maxPrice != null ? maxPrice - minPrice : null;
+
+    const tbody = document.getElementById("tbody");
+    tbody.innerHTML = "";
+
+    results.forEach((r, i) => {
+      const rank = i + 1;
+      const isCheapest = r.price_value != null && r.price_value === minPrice;
+      const isExpensive = r.price_value != null && r.price_value === maxPrice && maxPrice !== minPrice;
+
+      let priceClass = "price-mid";
+      if (r.price_value == null) priceClass = "price-na";
+      else if (isCheapest) priceClass = "price-cheapest";
+      else if (isExpensive) priceClass = "price-expensive";
+
+      let badge = "";
+      if (isCheapest && valid.length > 1) badge = `<span class="badge badge-cheapest">Günstigste</span>`;
+      else if (isExpensive) badge = `<span class="badge badge-expensive">Teuerste</span>`;
+
+      let diffHtml = '<span class="diff-base">–</span>';
+      if (r.price_value != null && minPrice != null) {
+        if (isCheapest) diffHtml = '<span class="diff-base">Basis</span>';
+        else {
+          const diff = r.price_value - minPrice;
+          diffHtml = `<span class="diff-more">+${fmt(diff, currency)}</span>`;
+        }
+      }
+
+      const imgHtml = r.image
+        ? `<img class="product-img" src="${r.image}" alt="" onerror="this.style.display='none';this.nextSibling.style.display='flex'" /><div class="product-img-placeholder" style="display:none">🛍️</div>`
+        : `<div class="product-img-placeholder">🛍️</div>`;
+
+      const rankEmoji = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : rank;
+
+      tbody.innerHTML += `
+        <tr>
+          <td class="td-rank">${rankEmoji}</td>
+          <td><div class="td-product">${imgHtml}<div class="product-info">
+            <div class="product-title">${esc(r.title)}</div>
+            <div class="product-shop">${esc(r.shop)}</div>
+          </div></div></td>
+          <td class="td-price ${priceClass}">${esc(r.price_display)}${badge}</td>
+          <td class="td-diff">${diffHtml}</td>
+          <td class="td-link"><a href="${esc(r.url)}" target="_blank" rel="noopener">Zum Shop ↗</a></td>
+        </tr>`;
+    });
+
+    const summaryBar = document.getElementById("summaryBar");
+    summaryBar.innerHTML = "";
+    if (valid.length > 1 && savings != null) {
+      summaryBar.innerHTML = `
+        <div class="summary-card">
+          <div class="label">Günstigster Preis</div>
+          <div class="value green">${fmt(minPrice, currency)}</div>
+          <div class="sub">${results.find(r => r.price_value === minPrice)?.shop || ""}</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Teuerster Preis</div>
+          <div class="value red">${fmt(maxPrice, currency)}</div>
+          <div class="sub">${results.find(r => r.price_value === maxPrice)?.shop || ""}</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Max. Ersparnis</div>
+          <div class="value green">${fmt(savings, currency)}</div>
+          <div class="sub">${((savings / maxPrice) * 100).toFixed(1)} % günstiger</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Verglichene Shops</div>
+          <div class="value">${valid.length}</div>
+          <div class="sub">von ${results.length} Links</div>
+        </div>`;
+    }
+
+    document.getElementById("resultsMeta").textContent =
+      `${results.length} Shop${results.length !== 1 ? "s" : ""} analysiert`;
+    document.getElementById("results").style.display = "block";
+  }
+
+  function fmt(val, currency) {
+    if (val == null) return "N/A";
+    if (currency === "CHF") {
+      return "CHF " + val.toLocaleString("de-CH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    if (currency === "$") {
+      return "$ " + val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    return val.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+  }
+
+  function esc(str) {
+    if (!str) return "";
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function showError(msg) {
+    const box = document.getElementById("errorBox");
+    box.textContent = msg;
+    box.style.display = "block";
+  }
+
+  // ── History Modal ──
+  let historyChartInstance = null;
+
+  function openHistoryModal(id) {
+    const obj = allObjects.find(o => o.id === id);
+    if (!obj) return;
+
+    document.getElementById("historyModalTitle").textContent = obj.name;
+    document.getElementById("historyModalOverlay").classList.add("open");
+
+    const history = obj.history || [];
+    const wrap  = document.getElementById("historyChartWrap");
+    const empty = document.getElementById("historyEmpty");
+    const sub   = document.getElementById("historyModalSub");
+
+    sub.textContent = history.length
+      ? `${history.length} Messung${history.length !== 1 ? "en" : ""}`
+      : "";
+
+    if (historyChartInstance) { historyChartInstance.destroy(); historyChartInstance = null; }
+
+    if (!history.length) {
+      wrap.style.display  = "none";
+      empty.style.display = "block";
+      return;
+    }
+
+    wrap.style.display  = "block";
+    empty.style.display = "none";
+
+    const labels = history.map(h => h.date);
+    const prices = history.map(h => h.price);
+    const currency = history[0]?.priceDisplay?.startsWith("CHF") ? "CHF"
+                   : history[0]?.priceDisplay?.startsWith("$")   ? "$" : "€";
+
+    historyChartInstance = new Chart(document.getElementById("historyChart"), {
+      type: "line",
+      data: {
+        labels,
+        datasets: [{
+          label: "Günstigster Preis",
+          data: prices,
+          borderColor: "#6366f1",
+          backgroundColor: "rgba(99,102,241,0.12)",
+          pointBackgroundColor: "#818cf8",
+          pointRadius: 4,
+          pointHoverRadius: 6,
+          tension: 0.3,
+          fill: true,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => {
+                const h = history[ctx.dataIndex];
+                return " " + (h.priceDisplay || ctx.parsed.y);
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            ticks: { color: "#64748b", font: { size: 11 } },
+            grid:  { color: "#2e3450" },
+          },
+          y: {
+            ticks: {
+              color: "#64748b", font: { size: 11 },
+              callback: v => currency === "CHF" ? "CHF " + v.toLocaleString("de-CH")
+                           : currency === "$"   ? "$ "   + v.toLocaleString("en-US")
+                                                :          v.toLocaleString("de-DE") + " €",
+            },
+            grid: { color: "#2e3450" },
+          },
+        },
+      },
+    });
+  }
+
+  function closeHistoryModal() {
+    document.getElementById("historyModalOverlay").classList.remove("open");
+    if (historyChartInstance) { historyChartInstance.destroy(); historyChartInstance = null; }
+  }
+
+  function closeHistoryModalOnOverlay(e) {
+    if (e.target === document.getElementById("historyModalOverlay")) closeHistoryModal();
+  }
+
+  // ── Bulk Refresh ──
+  function startBulkRefresh() {
+    if (bulkRefreshSource) return;
+
+    const btn  = document.getElementById("btnBulkRefresh");
+    const wrap = document.getElementById("bulkProgressWrap");
+    const text = document.getElementById("bulkProgressText");
+    const fill = document.getElementById("bulkProgressFill");
+
+    btn.disabled = true;
+    btn.textContent = "Wird aktualisiert…";
+    wrap.style.display = "block";
+    fill.style.width = "0%";
+    text.textContent = "Verbinde…";
+
+    bulkRefreshSource = new EventSource("/bulk-refresh");
+
+    bulkRefreshSource.onmessage = function(e) {
+      const msg = JSON.parse(e.data);
+
+      if (msg.type === "start") {
+        text.textContent = `0 von ${msg.total} werden geprüft…`;
+      }
+
+      if (msg.type === "progress") {
+        fill.style.width = Math.round((msg.index / msg.total) * 100) + "%";
+        text.textContent = `${msg.index} von ${msg.total} — ${msg.name}`;
+
+        const obj = allObjects.find(o => o.id === msg.id);
+        if (obj) {
+          obj.cheapestPrice        = msg.cheapestPrice;
+          obj.cheapestPriceDisplay = msg.cheapestPriceDisplay;
+          obj.cheapestShop         = msg.cheapestShop;
+          obj.lastScrape           = msg.lastScrape;
+        }
+        applyFilter();
+      }
+
+      if (msg.type === "done") {
+        finishBulkRefresh(msg.total);
+      }
+    };
+
+    bulkRefreshSource.onerror = function() {
+      finishBulkRefresh(null, true);
+    };
+  }
+
+  function finishBulkRefresh(total, isError = false) {
+    if (bulkRefreshSource) { bulkRefreshSource.close(); bulkRefreshSource = null; }
+
+    const btn  = document.getElementById("btnBulkRefresh");
+    const wrap = document.getElementById("bulkProgressWrap");
+    const text = document.getElementById("bulkProgressText");
+    const fill = document.getElementById("bulkProgressFill");
+
+    btn.disabled = false;
+    btn.textContent = "↻ Alle Preise aktualisieren";
+
+    if (isError) {
+      text.textContent = "Fehler bei der Aktualisierung.";
+      fill.style.width = "0%";
+      setTimeout(() => { wrap.style.display = "none"; }, 3000);
+    } else {
+      fill.style.width = "100%";
+      text.textContent = `Alle ${total} Objekte aktualisiert.`;
+      setTimeout(() => { wrap.style.display = "none"; }, 2500);
+    }
+
+    loadObjects();
+  }
+
+  // ── Scheduler ──
+
+  function buildDayCheckboxes() {
+    const container = document.getElementById("schedDays");
+    DAYS.forEach(({ key, label }) => {
+      const lbl = document.createElement("label");
+      lbl.className = "sched-day-label";
+      lbl.innerHTML = `<input type="checkbox" value="${key}" id="day_${key}"><span>${label}</span>`;
+      container.appendChild(lbl);
+    });
+  }
+
+  async function loadScheduler() {
+    const res = await fetch("/scheduler-config");
+    const cfg = await res.json();
+    document.getElementById("schedEnabled").checked = cfg.enabled;
+    document.getElementById("schedTime").value = cfg.time || "08:00";
+    document.getElementById("schedFreq").value = cfg.frequency || "daily";
+    (cfg.skip_days || []).forEach(day => {
+      const cb = document.getElementById("day_" + day);
+      if (cb) cb.checked = true;
+    });
+    renderSchedulerStatus(cfg);
+  }
+
+  async function saveScheduler() {
+    const enabled = document.getElementById("schedEnabled").checked;
+    const time = document.getElementById("schedTime").value;
+    const frequency = document.getElementById("schedFreq").value;
+    const skip_days = DAYS.map(d => d.key).filter(k => {
+      const el = document.getElementById("day_" + k);
+      return el && el.checked;
+    });
+
+    const res = await fetch("/scheduler-config", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ enabled, time, frequency, skip_days }),
+    });
+    const cfg = await res.json();
+    renderSchedulerStatus(cfg);
+
+    const msg = document.getElementById("schedSavedMsg");
+    msg.classList.add("visible");
+    setTimeout(() => msg.classList.remove("visible"), 2500);
+  }
+
+  function renderSchedulerStatus(cfg) {
+    const fmtTs = iso => {
+      if (!iso) return "—";
+      return new Date(iso).toLocaleString("de-CH", {
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+    };
+    document.getElementById("schedNext").textContent = fmtTs(cfg.next_refresh);
+    document.getElementById("schedLast").textContent = fmtTs(cfg.last_refresh);
+  }
+</script>
+</body>
+</html>

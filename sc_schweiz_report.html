@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sc-schweiz.ch Report</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f1117; --surface: #1a1d27; --border: #2e3450;
+      --accent2: #818cf8; --text: #e2e8f0; --muted: #64748b;
+      --green: #22c55e; --red: #ef4444; --orange: #f97316; --yellow: #f59e0b;
+    }
+    body { background: var(--bg); color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 2rem 1rem; }
+    .container { max-width: 960px; margin: 0 auto; }
+    h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.4rem;
+          background: linear-gradient(135deg, var(--accent2), #a78bfa);
+          -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+          background-clip: text; }
+    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+    .none { padding: 1.5rem 0; font-size: 0.95rem; }
+    .stats-bar { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .stat-card {
+      flex: 1; min-width: 120px; border-radius: 12px; padding: 0.9rem 1.1rem;
+      border: 1px solid var(--border); background: var(--surface);
+    }
+    .stat-val { font-size: 1.6rem; font-weight: 700; line-height: 1; margin-bottom: 0.25rem; }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .red-card    .stat-val { color: var(--red); }
+    .orange-card .stat-val { color: var(--orange); }
+    .yellow-card .stat-val { color: var(--yellow); }
+    .green-card  .stat-val { color: var(--green); }
+    .table-wrap { background: var(--surface); border: 1px solid var(--border);
+                   border-radius: 14px; overflow: hidden; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    thead th { background: #21263a; padding: 0.85rem 1rem; text-align: left;
+                font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+                letter-spacing: 0.05em; color: var(--muted);
+                border-bottom: 1px solid var(--border); white-space: nowrap; }
+    tbody tr { border-bottom: 1px solid var(--border); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #21263a; }
+    tr.row-high { background: rgba(239,68,68,0.06); }
+    tr.row-mid  { background: rgba(249,115,22,0.05); }
+    td { padding: 0.9rem 1rem; vertical-align: middle; }
+    .price-bad  { color: var(--red);   font-weight: 700; }
+    .price-good { color: var(--green); font-weight: 700; }
+    .diff-high  { color: var(--red);    font-weight: 700; }
+    .diff-mid   { color: var(--orange); font-weight: 600; }
+    .diff-low   { color: var(--yellow); font-weight: 600; }
+    .diff-good  { color: var(--green);  font-weight: 600; }
+    .diff-even  { color: var(--muted);  font-weight: 500; }
+    a.back { display: inline-block; font-size: 0.85rem; color: var(--accent2); text-decoration: none; }
+    a.back:hover { text-decoration: underline; }
+    a.compare-link { color: var(--text); text-decoration: none; font-weight: 500; }
+    a.compare-link:hover { color: var(--accent2); text-decoration: underline; }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+    .btn-pdf {
+      padding: 0.5rem 1.1rem; border: none; border-radius: 9px;
+      background: linear-gradient(135deg, #6366f1, #7c3aed);
+      color: #fff; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: opacity 0.2s; white-space: nowrap;
+    }
+    .btn-pdf:hover { opacity: 0.85; }
+    .btn-pdf:disabled { opacity: 0.5; cursor: not-allowed; }
+    @media print {
+      .top-bar, .btn-pdf { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="top-bar">
+    <a class="back" href="/">← Zurück zur App</a>
+    <button class="btn-pdf" id="btnPdf" onclick="downloadPdf()">⬇ PDF herunterladen</button>
+  </div>
+  <h1>sc-schweiz.ch Preisvergleich-Report</h1>
+  <p class="meta">54 Produkte verglichen — Stand: 03.06.2026, 16:53 Uhr</p>
+    <div class="stats-bar">
+      <div class="stat-card red-card"><div class="stat-val">42</div><div class="stat-lbl">Über +50 CHF teurer</div></div>
+      <div class="stat-card orange-card"><div class="stat-val">5</div><div class="stat-lbl">+20 bis +50 CHF</div></div>
+      <div class="stat-card yellow-card"><div class="stat-val">4</div><div class="stat-lbl">+1 bis +20 CHF</div></div>
+      <div class="stat-card green-card"><div class="stat-val">3</div><div class="stat-lbl">Günstigster / gleich</div></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Produkt</th><th>sc-schweiz.ch</th><th>Günstigster Marktpreis</th>
+          <th>Shop</th><th>Differenz</th>
+        </tr></thead>
+        <tbody>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=a2125d7b-fcc0-4088-963a-10882a98bc54" title="Direkt vergleichen">Sony SEL 300GM</a></td>
+        <td class="price-bad">CHF 6'498.00</td>
+        <td class="price-good">CHF 5'849.10</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 648.90</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=6f93cc3c-f148-4416-8863-ee410ba8ae8b" title="Direkt vergleichen">Sony Alpha 9 III</a></td>
+        <td class="price-bad">CHF 5'599.00</td>
+        <td class="price-good">CHF 5'038.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 560.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=e7429565-3ee9-457f-87a3-ebc0425f6715" title="Direkt vergleichen">Sony SEL 50-150GM</a></td>
+        <td class="price-bad">CHF 3'998.00</td>
+        <td class="price-good">CHF 3'598.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 399.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=21ed7366-2f5d-4781-aaee-ac7ee0531cd5" title="Direkt vergleichen">ILME FX 3</a></td>
+        <td class="price-bad">CHF 3'698.00</td>
+        <td class="price-good">CHF 3'328.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 369.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=02638157-60bf-4538-a3ca-e3b11e786cbc" title="Direkt vergleichen">Sony Alpha 7SM3</a></td>
+        <td class="price-bad">CHF 3'495.00</td>
+        <td class="price-good">CHF 3'148.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 346.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=1f2bd75c-cd5f-4eef-8979-e4c187c11db5" title="Direkt vergleichen">Sony SEL 28-70F2.0GM</a></td>
+        <td class="price-bad">CHF 3'378.00</td>
+        <td class="price-good">CHF 3'040.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 337.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=2b7749f2-c4de-4876-946f-3cb593a64365" title="Direkt vergleichen">Sony SEL 12-24GM</a></td>
+        <td class="price-bad">CHF 2'399.00</td>
+        <td class="price-good">CHF 2'068.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 330.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=72680a9c-5427-4765-adee-ea2ab2f94d75" title="Direkt vergleichen">Sony SEL 70-200G2</a></td>
+        <td class="price-bad">CHF 1'589.00</td>
+        <td class="price-good">CHF 1'258.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 330.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=e2497c53-74d8-412d-b727-e705bb6e23a9" title="Direkt vergleichen">Sony SEL 100-400GM</a></td>
+        <td class="price-bad">CHF 2'049.00</td>
+        <td class="price-good">CHF 1'744.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 304.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=11a9a073-5485-4490-bf6b-7d146d8303d3" title="Direkt vergleichen">Sony CF 1920T</a></td>
+        <td class="price-bad">CHF 1'149.00</td>
+        <td class="price-good">CHF 848.00</td>
+        <td>pmphotomedia.ch</td>
+        <td class="diff-high">+CHF 301.00</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=7c339f17-9b6b-48a5-8ab9-929af924c7d2" title="Direkt vergleichen">Sony Alpha 7RM5</a></td>
+        <td class="price-bad">CHF 2'999.00</td>
+        <td class="price-good">CHF 2'698.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 300.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=7bebcaca-247f-4c3b-8d25-503b81633be8" title="Direkt vergleichen">Sony SEL 70200GM II</a></td>
+        <td class="price-bad">CHF 2'898.00</td>
+        <td class="price-good">CHF 2'608.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 289.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=643d04fe-878a-47eb-b28f-521c513c0a6c" title="Direkt vergleichen">Sony SEL 400-800G</a></td>
+        <td class="price-bad">CHF 2'778.00</td>
+        <td class="price-good">CHF 2'500.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 277.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=22ad9b7a-d9fd-4246-9856-83e350ba15fb" title="Direkt vergleichen">Sony SEL 1635GM II</a></td>
+        <td class="price-bad">CHF 2'578.00</td>
+        <td class="price-good">CHF 2'320.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 257.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=55f4673f-263c-49a7-b85f-8da04832a68e" title="Direkt vergleichen">ILME FX 2</a></td>
+        <td class="price-bad">CHF 2'398.00</td>
+        <td class="price-good">CHF 2'158.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 239.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=a840cd19-5a18-4e9f-8b90-cb49ba1624a4" title="Direkt vergleichen">Sony SEL 50 F1.2 GM</a></td>
+        <td class="price-bad">CHF 2'298.00</td>
+        <td class="price-good">CHF 2'068.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 229.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=ec170e4f-4dcc-475a-a0c6-f2da390401c8" title="Direkt vergleichen">Sony SEL 35GM</a></td>
+        <td class="price-bad">CHF 1'299.00</td>
+        <td class="price-good">CHF 1'079.99</td>
+        <td>digitec.ch</td>
+        <td class="diff-high">+CHF 219.01</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=0bba1741-26bc-4321-9163-5b0c935f7410" title="Direkt vergleichen">Sony SEL 2470GM II</a></td>
+        <td class="price-bad">CHF 2'178.00</td>
+        <td class="price-good">CHF 1'960.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 217.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=7ed21295-3d16-4019-a90e-834cfc35e0e7" title="Direkt vergleichen">Sony CF 960T</a></td>
+        <td class="price-bad">CHF 698.00</td>
+        <td class="price-good">CHF 481.00</td>
+        <td>digitec.ch</td>
+        <td class="diff-high">+CHF 217.00</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=f1f17ea5-6f02-48db-939e-cdc8f909ff84" title="Direkt vergleichen">Sony SEL 2070 F4.0 G</a></td>
+        <td class="price-bad">CHF 1'198.00</td>
+        <td class="price-good">CHF 988.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 209.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=4596073e-ba93-445f-a602-26cffa7f1add" title="Direkt vergleichen">Sony CF 1920T M</a></td>
+        <td class="price-bad">CHF 998.00</td>
+        <td class="price-good">CHF 798.00</td>
+        <td>pmphotomedia.ch</td>
+        <td class="diff-high">+CHF 200.00</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=3326528f-9a0d-4cd6-b369-25fb763643a9" title="Direkt vergleichen">Sony SEL 85 GM II</a></td>
+        <td class="price-bad">CHF 1'978.00</td>
+        <td class="price-good">CHF 1'780.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 197.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=9c5fc9bd-5468-499b-90a6-8c87ba01881b" title="Direkt vergleichen">Sony SEL 200-600G</a></td>
+        <td class="price-bad">CHF 1'498.00</td>
+        <td class="price-good">CHF 1'303.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 194.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=97de8852-f94b-4e21-bbc5-b5997c437593" title="Direkt vergleichen">Sony Alpha 7CR</a></td>
+        <td class="price-bad">CHF 2'698.00</td>
+        <td class="price-good">CHF 2'518.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 179.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=335370af-c37c-4d85-a39d-1893322f91f6" title="Direkt vergleichen">Sony SEL 24GM</a></td>
+        <td class="price-bad">CHF 1'198.00</td>
+        <td class="price-good">CHF 1'026.00</td>
+        <td>digitec.ch</td>
+        <td class="diff-high">+CHF 172.00</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=40926de2-855c-4fe7-a015-6187594e1655" title="Direkt vergleichen">Sony SF-M 512</a></td>
+        <td class="price-bad">CHF 449.00</td>
+        <td class="price-good">CHF 278.00</td>
+        <td>pmphotomedia.ch</td>
+        <td class="diff-high">+CHF 171.00</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=fcb309b2-d37e-446e-8ee8-27440c122dd4" title="Direkt vergleichen">Sony Alpha 7M4</a></td>
+        <td class="price-bad">CHF 1'698.00</td>
+        <td class="price-good">CHF 1'528.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 169.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=8c7bd55e-0a7e-4bd0-8535-6e32d57a6ddb" title="Direkt vergleichen">Sony SEL 50 F1.4 GM</a></td>
+        <td class="price-bad">CHF 1'698.00</td>
+        <td class="price-good">CHF 1'528.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 169.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=3816e398-9f3f-4ee3-968a-f3263877747b" title="Direkt vergleichen">Sony Alpha 7CII</a></td>
+        <td class="price-bad">CHF 1'598.00</td>
+        <td class="price-good">CHF 1'438.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 159.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=3e6fc2aa-e482-497e-90a2-f33ea8aa4797" title="Direkt vergleichen">Sony SEL 2450G</a></td>
+        <td class="price-bad">CHF 949.00</td>
+        <td class="price-good">CHF 790.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 158.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=93a4a644-9e3f-419d-8b8a-d1172df94646" title="Direkt vergleichen">Sony SEL 24105G</a></td>
+        <td class="price-bad">CHF 898.00</td>
+        <td class="price-good">CHF 745.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 152.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=e9ea38bd-3f59-4041-9556-28a8b2618218" title="Direkt vergleichen">Sony SEL 20 F1.8 G</a></td>
+        <td class="price-bad">CHF 829.00</td>
+        <td class="price-good">CHF 698.00</td>
+        <td>digitec.ch</td>
+        <td class="diff-high">+CHF 131.00</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=fa6d98d6-cf97-4c76-aaf1-f0a356b74c85" title="Direkt vergleichen">Sony ZV-E10II</a></td>
+        <td class="price-bad">CHF 749.00</td>
+        <td class="price-good">CHF 619.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 129.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=508ef248-544c-4eea-8606-32fd7b264772" title="Direkt vergleichen">Sony CF 960T M</a></td>
+        <td class="price-bad">CHF 599.00</td>
+        <td class="price-good">CHF 478.00</td>
+        <td>pmphotomedia.ch</td>
+        <td class="diff-high">+CHF 121.00</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=c6e94183-a1f0-45c6-a50c-ee1e9ca68784" title="Direkt vergleichen">Sony SF-M 256</a></td>
+        <td class="price-bad">CHF 249.00</td>
+        <td class="price-good">CHF 138.00</td>
+        <td>pmphotomedia.ch</td>
+        <td class="diff-high">+CHF 111.00</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=a3d49804-e9c1-4754-a9ea-8d349a730efb" title="Direkt vergleichen">Sony Alpha 6700</a></td>
+        <td class="price-bad">CHF 1'070.00</td>
+        <td class="price-good">CHF 970.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 99.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=beaf05af-b8e0-45d7-8bed-b06a54b574fb" title="Direkt vergleichen">Sony CF 160T</a></td>
+        <td class="price-bad">CHF 287.00</td>
+        <td class="price-good">CHF 198.00</td>
+        <td>digifuchs.ch</td>
+        <td class="diff-high">+CHF 89.00</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=40970684-15f4-4177-b37a-0099e4f69c0b" title="Direkt vergleichen">Sony SF-G 128</a></td>
+        <td class="price-bad">CHF 269.00</td>
+        <td class="price-good">CHF 188.00</td>
+        <td>pmphotomedia.ch</td>
+        <td class="diff-high">+CHF 81.00</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=55fd4c83-a8fc-45e5-a0b4-c09dd2132e52" title="Direkt vergleichen">Sony CF 640T</a></td>
+        <td class="price-bad">CHF 877.00</td>
+        <td class="price-good">CHF 796.00</td>
+        <td>digifuchs.ch</td>
+        <td class="diff-high">+CHF 81.00</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=4f7ea429-7fe9-4dfb-b9c9-eb9a8272f050" title="Direkt vergleichen">Sony SEL 16-55G</a></td>
+        <td class="price-bad">CHF 799.00</td>
+        <td class="price-good">CHF 718.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 80.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=b5bc0e42-8312-44ec-9465-fb231c36a033" title="Direkt vergleichen">Sony ECM-M1</a></td>
+        <td class="price-bad">CHF 319.00</td>
+        <td class="price-good">CHF 241.20</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-high">+CHF 77.80</td>
+      </tr>
+      <tr class="row-high">
+        <td><a class="compare-link" href="/?compare=43bb2b22-f6b8-4b00-895f-086ca5f7a580" title="Direkt vergleichen">Sony SF-M 128</a></td>
+        <td class="price-bad">CHF 139.00</td>
+        <td class="price-good">CHF 77.00</td>
+        <td>pmphotomedia.ch</td>
+        <td class="diff-high">+CHF 62.00</td>
+      </tr>
+      <tr class="row-mid">
+        <td><a class="compare-link" href="/?compare=2ba07112-45db-435c-89a8-71864eef5092" title="Direkt vergleichen">Sony SEL 16 F 1.8 G</a></td>
+        <td class="price-bad">CHF 728.00</td>
+        <td class="price-good">CHF 683.00</td>
+        <td>digitec.ch</td>
+        <td class="diff-mid">+CHF 45.00</td>
+      </tr>
+      <tr class="row-mid">
+        <td><a class="compare-link" href="/?compare=d57c21e6-afdc-468e-9ea8-77234b5ca68e" title="Direkt vergleichen">Sony CF 320T</a></td>
+        <td class="price-bad">CHF 539.00</td>
+        <td class="price-good">CHF 498.00</td>
+        <td>digitec.ch</td>
+        <td class="diff-mid">+CHF 41.00</td>
+      </tr>
+      <tr class="row-mid">
+        <td><a class="compare-link" href="/?compare=387f698f-414e-44ff-b692-167d1694c2cf" title="Direkt vergleichen">Sony SEL 100 GM</a></td>
+        <td class="price-bad">CHF 1'348.00</td>
+        <td class="price-good">CHF 1'325.00</td>
+        <td>digitec.ch</td>
+        <td class="diff-mid">+CHF 23.00</td>
+      </tr>
+      <tr class="row-mid">
+        <td><a class="compare-link" href="/?compare=39e24d8e-a767-4027-a999-7d81279297d8" title="Direkt vergleichen">Sony ECM-B1M</a></td>
+        <td class="price-bad">CHF 249.00</td>
+        <td class="price-good">CHF 228.00</td>
+        <td>digifuchs.ch</td>
+        <td class="diff-mid">+CHF 21.00</td>
+      </tr>
+      <tr class="row-mid">
+        <td><a class="compare-link" href="/?compare=f3f1d1c4-b581-4ca0-8be6-36351918a0a3" title="Direkt vergleichen">Sony CF 480T</a></td>
+        <td class="price-bad">CHF 348.00</td>
+        <td class="price-good">CHF 327.00</td>
+        <td>digifuchs.ch</td>
+        <td class="diff-mid">+CHF 21.00</td>
+      </tr>
+      <tr class="">
+        <td><a class="compare-link" href="/?compare=d7bedc85-1286-4048-ad03-33bc7366f605" title="Direkt vergleichen">Sony Alpha 7M5</a></td>
+        <td class="price-bad">CHF 2'598.00</td>
+        <td class="price-good">CHF 2'585.00</td>
+        <td>digifuchs.ch</td>
+        <td class="diff-low">+CHF 13.00</td>
+      </tr>
+      <tr class="">
+        <td><a class="compare-link" href="/?compare=bf5cca86-3be7-407f-a0a8-1aebd325e2f6" title="Direkt vergleichen">Sony Alpha 1M2</a></td>
+        <td class="price-bad">CHF 6'498.00</td>
+        <td class="price-good">CHF 6'485.00</td>
+        <td>digifuchs.ch</td>
+        <td class="diff-low">+CHF 13.00</td>
+      </tr>
+      <tr class="">
+        <td><a class="compare-link" href="/?compare=4dfd54ec-546c-49bf-a10c-70a9901bf27a" title="Direkt vergleichen">Sony CF 240T</a></td>
+        <td class="price-bad">CHF 227.00</td>
+        <td class="price-good">CHF 218.00</td>
+        <td>pmphotomedia.ch</td>
+        <td class="diff-low">+CHF 9.00</td>
+      </tr>
+      <tr class="">
+        <td><a class="compare-link" href="/?compare=c305bad9-172c-4c81-bb97-8418f28783fb" title="Direkt vergleichen">Sony DSC RX1RM3</a></td>
+        <td class="price-bad">CHF 4'199.00</td>
+        <td class="price-good">CHF 4'198.00</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-low">+CHF 1.00</td>
+      </tr>
+      <tr class="">
+        <td><a class="compare-link" href="/?compare=dd391d99-0316-4d1c-8178-81dea8694122" title="Direkt vergleichen">Sony CF 80T</a></td>
+        <td class="price-good">CHF 178.00</td>
+        <td class="price-good">CHF 178.00</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-even">Gleich</td>
+      </tr>
+      <tr class="">
+        <td><a class="compare-link" href="/?compare=aa3ea688-85a5-4b7d-823e-229012b9986d" title="Direkt vergleichen">Sony VG-C5</a></td>
+        <td class="price-good">CHF 338.00</td>
+        <td class="price-good">CHF 349.00</td>
+        <td>digitec.ch</td>
+        <td class="diff-good">−CHF 11.00</td>
+      </tr>
+      <tr class="">
+        <td><a class="compare-link" href="/?compare=26efef56-e670-40e1-8f52-fd3b14c97b51" title="Direkt vergleichen">Sony VG-C4EM</a></td>
+        <td class="price-good">CHF 298.00</td>
+        <td class="price-good">CHF 318.00</td>
+        <td>foto-zumstein.ch</td>
+        <td class="diff-good">−CHF 20.00</td>
+      </tr></tbody>
+      </table>
+    </div>
+</div>
+<script>
+  function downloadPdf() {
+    const btn = document.getElementById("btnPdf");
+    btn.disabled = true;
+    btn.textContent = "Wird erstellt…";
+
+    const el = document.querySelector(".container");
+    const now = new Date();
+    const stamp = now.getFullYear() + "-"
+      + String(now.getMonth()+1).padStart(2,"0") + "-"
+      + String(now.getDate()).padStart(2,"0");
+    const filename = "sc-schweiz-report-" + stamp + ".pdf";
+
+    html2pdf().set({
+      margin: [12, 10, 12, 10],
+      filename: filename,
+      image: { type: "jpeg", quality: 0.97 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: "#0f1117" },
+      jsPDF: { unit: "mm", format: "a4", orientation: "landscape" },
+      pagebreak: { mode: ["avoid-all"] },
+    }).from(el).save().then(() => {
+      btn.disabled = false;
+      btn.textContent = "⬇ PDF herunterladen";
+    });
+  }
+</script>
+</body>
+</html>
